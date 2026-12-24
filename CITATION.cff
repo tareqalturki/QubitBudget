@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "QubitBudget: Structural Partitioning for Graph-State Quantum Circuits Under a Hard Qubit Budget"
+message: "If you use QubitBudget in your research, please cite it using this metadata."
+type: software
+authors:
+  - family-names: "Al-Turki"
+    given-names: "Tareq Abdulaziz Mansour"
+    email: "tareqalturki0@gmail.com"
+    affiliation: "Gifted Technical Secondary School, Tuwaiq Academy"
+version: "0.1.0"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/tareqalturki/QubitBudget"
+url: "https://github.com/tareqalturki/QubitBudget"
+keywords:
+  - quantum computing
+  - graph states
+  - graph partitioning
+  - circuit cutting
+  - qubit budget

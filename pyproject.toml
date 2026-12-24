@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qubitbudget"
+version = "0.1.0"
+description = "Structural partitioning toolkit for graph-state quantum circuits under a hard per-block qubit budget."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Tareq Abdulaziz Mansour Al-Turki", email = "tareqalturki0@gmail.com" },
+]
+maintainers = [
+    { name = "Tareq Abdulaziz Mansour Al-Turki", email = "tareqalturki0@gmail.com" },
+]
+keywords = [
+    "quantum-computing",
+    "graph-states",
+    "graph-partitioning",
+    "circuit-cutting",
+    "optimization",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+plot = [
+    "matplotlib>=3.7",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/tareqalturki/QubitBudget"
+Repository = "https://github.com/tareqalturki/QubitBudget"
+Issues = "https://github.com/tareqalturki/QubitBudget/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qubitbudget = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
