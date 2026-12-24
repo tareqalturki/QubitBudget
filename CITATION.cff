@@ -9,6 +9,7 @@ authors:
     affiliation: "Gifted Technical Secondary School, Tuwaiq Academy"
 version: "0.1.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25615799"
 license: MIT
 repository-code: "https://github.com/tareqalturki/QubitBudget"
 url: "https://github.com/tareqalturki/QubitBudget"

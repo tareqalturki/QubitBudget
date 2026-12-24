@@ -171,12 +171,12 @@ If you use QubitBudget in your work, cite it as:
   title        = {QubitBudget: Structural Partitioning for Graph-State Quantum Circuits Under a Hard Qubit Budget},
   year         = {2026},
   version      = {0.1.0},
+  publisher    = {Zenodo},
   license      = {MIT},
+  doi          = {10.5281/zenodo.25615799},
   url          = {https://github.com/tareqalturki/QubitBudget}
 }
 ```
-
-Once a release is archived on Zenodo, replace or extend this entry with the issued DOI.
 
 ---
 
