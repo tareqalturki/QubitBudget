@@ -1,5 +1,7 @@
 # QubitBudget
 
+![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25615799.svg)
+
 **QubitBudget** is a lightweight, pure-Python research toolkit for **graph-state quantum circuit partitioning** under a strict per-block qubit budget ($Q_{\max} \le B$).
 
 It models graph-state entanglement as an undirected graph $G = (V, E)$, enforces hard block-size feasibility, and contrasts a linear structural baseline score $J(P)$ against an exponential sampling overhead proxy $\text{OH}(P)$.
