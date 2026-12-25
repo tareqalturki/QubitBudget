@@ -161,26 +161,28 @@ grow.
   \end{tabular}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.95\linewidth]{../../experiments/results/overhead_vs_linear.png}
+  \includegraphics[width=0.85\linewidth]{../../experiments/results/overhead_vs_linear.png}
   \caption{Comparison of linear score $J(P)$ and exponential sampling overhead $\mathrm{OH}(P)$ on \texttt{grid\_4x4} and \texttt{random\_er} ($N=12$).}
   \label{fig:overhead}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.95\linewidth]{../../experiments/results/optimality_gap_runtime.png}
+  \includegraphics[width=0.85\linewidth]{../../experiments/results/optimality_gap_runtime.png}
   \caption{Optimality gap and runtime comparison of \texttt{exact}, \texttt{greedy}, and \texttt{local\_search} on \texttt{random\_er} ($N=8$).}
   \label{fig:gap}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.95\linewidth]{../../experiments/results/cut_scaling_by_family.png}
+  \includegraphics[width=0.78\linewidth]{../../experiments/results/cut_scaling_by_family.png}
   \caption{Cut-edge scaling with vertex count $N$ across the four graph families.}
   \label{fig:scaling}
 \end{figure}
+
+\clearpage
 
 \section{Limitations and Future Work}
 Version 0.1.0 has three main limits. First, on \texttt{random\_er}

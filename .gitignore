@@ -37,3 +37,10 @@ experiments/results/*
 !experiments/results/*.png
 !experiments/results/benchmark_results.csv
 !experiments/results/benchmark_summary.json
+
+# LaTeX build artifacts
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.blg
+docs/paper/*.log
+docs/paper/*.out
