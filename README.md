@@ -2,6 +2,8 @@
 
 ![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25615799.svg)
 
+**Preprint:** [Read on Zenodo](https://zenodo.org/records/25617638) (DOI: `10.5281/zenodo.25617638`) · **PDF:** [`docs/paper/main.pdf`](docs/paper/main.pdf)
+
 **QubitBudget** is a lightweight, pure-Python research toolkit for **graph-state quantum circuit partitioning** under a strict per-block qubit budget ($Q_{\max} \le B$).
 
 It models graph-state entanglement as an undirected graph $G = (V, E)$, enforces hard block-size feasibility, and contrasts a linear structural baseline score $J(P)$ against an exponential sampling overhead proxy $\text{OH}(P)$.
@@ -165,7 +167,9 @@ All results below were generated with $\alpha = 1.0$, $\beta = 1.0$, $\gamma = 3
 
 ## Citation
 
-If you use QubitBudget in your work, cite it as:
+If you use QubitBudget in your work, cite the software or preprint below:
+
+**Software (`v0.1.0`):**
 
 ```bibtex
 @software{alturki2026qubitbudget,
@@ -177,6 +181,19 @@ If you use QubitBudget in your work, cite it as:
   license      = {MIT},
   doi          = {10.5281/zenodo.25615799},
   url          = {https://github.com/tareqalturki/QubitBudget}
+}
+```
+
+**Preprint:**
+
+```bibtex
+@misc{alturki2026qubitbudget_preprint,
+  author       = {Al-Turki, Tareq Abdulaziz Mansour},
+  title        = {{QubitBudget}: Structural Partitioning for Graph-State Quantum Circuits Under a Hard Qubit Budget},
+  year         = {2026},
+  howpublished = {Zenodo},
+  note         = {Preprint, DOI: 10.5281/zenodo.25617638},
+  url          = {https://zenodo.org/records/25617638}
 }
 ```
 
