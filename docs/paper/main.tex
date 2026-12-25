@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{QubitBudget: Structural Partitioning for Graph-State Quantum Circuits Under a Hard Qubit Budget}
+
+\author{
+  Tareq Abdulaziz Mansour Al-Turki\\
+  \small Gifted Technical Secondary School, Tuwaiq Academy\\
+  \small \texttt{tareqalturki0@gmail.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When partitioning graph-state quantum circuits under a hard per-block qubit limit
+($Q_{\max} \le B$), simple linear scores like $J(P)$ hide the real cost of
+cutting entangling edges. Actual sampling overhead grows exponentially as
+$\mathrm{OH}(P) = \gamma^{N_{\text{cuts}}(P)}$, so saving even two cuts changes
+whether a circuit stays practical to run. QubitBudget v0.1.0 is a pure-Python
+toolkit built to study that gap with three algorithms: exact search, a greedy
+baseline, and deterministic local search. On a $4 \times 4$ grid ($N=16, B=4$),
+two fewer cuts ($-14.3\%$ in $J(P)$) cut $\mathrm{OH}(P)$ by $9\times$
+($-88.9\%$). On a random Erd\H{o}s--R\'enyi graph ($N=8, B=4$), local search
+reaches the exact optimum ($\text{Gap}=0$) in $109.8\times$ less time. The code
+is available under the MIT License and archived on
+Zenodo~\cite{alturki2026qubitbudget}.
+\end{abstract}
+
+\section{Introduction}
+Current quantum processors have a limited number of qubits, which makes running
+large graph-state circuits all at once difficult or impossible. To fit within
+hardware limits, a circuit must be partitioned into smaller blocks that never
+exceed the available per-block qubit budget $B$.
+
+Evaluating those partitions with a simple linear score $J(P)$ hides the real
+cost of cutting entangling edges. Under the exponential sampling proxy
+$\mathrm{OH}(P) = \gamma^{N_{\text{cuts}}(P)}$, each extra cut multiplies the
+cost, so a linear score can mislead comparisons between two partitions that look
+close on paper.
+
+To address this gap, I built QubitBudget v0.1.0, a pure-Python open-source
+toolkit that automates partition generation and cost evaluation under a hard
+budget constraint. This work makes three main contributions:
+\begin{itemize}
+  \item \textbf{Three algorithms behind one interface:} exact exhaustive search,
+    a greedy baseline, and deterministic local search enforcing
+    $Q_{\max}(P) \le B$.
+  \item \textbf{Reproducible benchmarks:} experiments across four graph families
+    (\texttt{ring}, \texttt{grid}, \texttt{barbell}, and \texttt{random\_er})
+    contrasting $J(P)$ with $\mathrm{OH}(P)$, including closing the optimality
+    gap on \texttt{random\_er} ($N=8, B=4$) and documenting where deterministic
+    local search plateaus ($N=16, B=4$).
+  \item \textbf{Citable research software:} a tested, zero-dependency core
+    package released under the MIT License and archived on
+    Zenodo~\cite{alturki2026qubitbudget}.
+\end{itemize}
+
+\section{Problem Formulation}
+I represent a graph-state quantum circuit as an undirected graph $G = (V, E)$, where vertices $V$ represent qubits and edges $E$ represent entangling gates between them. To partition the circuit, I group the vertices into disjoint, non-empty blocks forming a partition $P = \{V_1, V_2, \dots, V_k\}$. A hard budget $B$ is enforced because each block must stay within the qubits available on the processor; any partition whose largest block exceeds $B$ is rejected:
+\begin{equation}
+  Q_{\max}(P) = \max_{1 \le i \le k} |V_i| \le B.
+  \label{eq:budget}
+\end{equation}
+
+The number of cut edges crossing between distinct blocks is:
+\begin{equation}
+  N_{\text{cuts}}(P) = \bigl|\{(u, v) \in E : \text{block}(u) \neq \text{block}(v)\}\bigr|.
+  \label{eq:cuts}
+\end{equation}
+
+For any valid partition, I compare the simple linear score $J(P)$ against the exponential sampling overhead proxy $\mathrm{OH}(P)$:
+\begin{align}
+  J(P) &= \alpha \cdot Q_{\max}(P) + \beta \cdot N_{\text{cuts}}(P), \label{eq:linear} \\
+  \mathrm{OH}(P) &= \gamma^{N_{\text{cuts}}(P)}. \label{eq:overhead}
+\end{align}
+Unless stated otherwise, experiments use $\alpha = 1.0$, $\beta = 1.0$, and $\gamma = 3.0$.
+
+\section{Software Architecture and Algorithms}
+QubitBudget is pure Python with no required runtime dependencies in
+\texttt{src/qubitbudget/}. Four modules cover the core pipeline:
+\texttt{graph.py} defines the immutable \texttt{Graph} and checks inputs, while
+\texttt{partition.py} defines \texttt{Partition} and rejects any split above
+$Q_{\max} \le B$. \texttt{metrics.py} computes cut counts, $J(P)$, and
+$\mathrm{OH}(P)$, and \texttt{algorithms.py} provides three algorithms that
+all return \texttt{PartitionResult}:
+\begin{enumerate}
+  \item \texttt{exact\_partition} checks every valid partition to find the
+    true optimum, so I use it as a reference on small graphs ($N \le 8$).
+  \item \texttt{greedy\_partition} builds a partition step by step, putting
+    each vertex in the best valid block available at that moment.
+  \item \texttt{local\_search\_partition} starts from a valid partition and
+    keeps moving or swapping vertices between blocks whenever that lowers the
+    objective without exceeding $B$.
+\end{enumerate}
+
+\section{Experimental Setup}
+I tested the three algorithms on four graph families: \texttt{ring},
+\texttt{grid}, \texttt{barbell}, and Erd\H{o}s--R\'enyi random graphs
+(\texttt{random\_er}, generated with \texttt{seed=42} for repeatability).
+Every run used a hard per-block budget of $B = 4$ and default metric weights
+$\alpha = 1.0$, $\beta = 1.0$, and $\gamma = 3.0$. I ran the benchmarks on
+Windows with Python~3.12.7, and applied \texttt{exact\_partition} only on small
+instances ($N \le 8$) because exhaustive search grows rapidly with graph size.
+To reproduce the CSV/JSON outputs and figures, run
+\texttt{python experiments/benchmark.py} followed by
+\texttt{python experiments/plot\_results.py}.
+
+\section{Results}
+A small drop in the linear score $J(P)$ turns into a much larger drop in
+$\mathrm{OH}(P)$ because each extra cut multiplies overhead by $\gamma = 3$
+(Table~\ref{tab:benchmark}, Figures~\ref{fig:overhead}--\ref{fig:scaling}).
+
+On \texttt{grid\_4x4} ($N=16, B=4$), \texttt{local\_search} lowers cuts from
+10 to 8 compared with \texttt{greedy}. That is a $-14.3\%$ change in $J(P)$
+(14.0 to 12.0), but $\mathrm{OH}(P)$ drops from 59{,}049.0 to 6{,}561.0, which
+is $9\times$ lower ($-88.9\%$).
+
+On \texttt{random\_er} ($N=8, B=4$), \texttt{greedy} stops at 7 cuts
+($\mathrm{OH}=2{,}187.0$, $\text{Gap}=1$), while \texttt{local\_search} matches
+\texttt{exact} at 6 cuts ($\mathrm{OH}=729.0$, $\text{Gap}=0$) in 0.306\,ms
+instead of 33.596\,ms ($109.8\times$ faster). On \texttt{random\_er}
+($N=12, B=4$), it reduces cuts from 9 to 8 and cuts $\mathrm{OH}(P)$ by
+$3\times$ (19{,}683.0 to 6{,}561.0) in 0.980\,ms.
+
+On \texttt{random\_er} ($N=16, B=4$), both \texttt{greedy} and
+\texttt{local\_search} stop at 11 cuts ($\mathrm{OH}=177{,}147.0$), because
+deterministic local search can get stuck in a local optimum as random graphs
+grow.
+
+\begin{table}[ht]
+  \centering
+  \caption{Key benchmark results ($\alpha = 1.0$, $\beta = 1.0$, $\gamma = 3.0$, \texttt{seed=42} for \texttt{random\_er}).}
+  \label{tab:benchmark}
+  \begin{tabular}{lccccccc}
+    \toprule
+    Family & $N$ & $B$ & Algorithm & Cuts & $J(P)$ & $\mathrm{OH}(P)$ & Time (ms) \\
+    \midrule
+    \texttt{grid\_4x4}  & 16 & 4 & \texttt{greedy}        & 10 & 14.0 & 59{,}049.0  & 0.080 \\
+    \texttt{grid\_4x4}  & 16 & 4 & \texttt{local\_search} & \textbf{8} & \textbf{12.0} & \textbf{6{,}561.0} & 2.148 \\
+    \texttt{random\_er} &  8 & 4 & \texttt{exact}         &  6 & 10.0 & 729.0       & 33.596 \\
+    \texttt{random\_er} &  8 & 4 & \texttt{greedy}        &  7 & 11.0 & 2{,}187.0   & 0.033 \\
+    \texttt{random\_er} &  8 & 4 & \texttt{local\_search} & \textbf{6} & \textbf{10.0} & \textbf{729.0} & \textbf{0.306} \\
+    \texttt{random\_er} & 12 & 4 & \texttt{greedy}        &  9 & 13.0 & 19{,}683.0  & 0.054 \\
+    \texttt{random\_er} & 12 & 4 & \texttt{local\_search} & \textbf{8} & \textbf{12.0} & \textbf{6{,}561.0} & 0.980 \\
+    \texttt{random\_er} & 16 & 4 & \texttt{greedy}        & 11 & 15.0 & 177{,}147.0 & 0.082 \\
+    \texttt{random\_er} & 16 & 4 & \texttt{local\_search} & 11 & 15.0 & 177{,}147.0 & 1.116 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../../experiments/results/overhead_vs_linear.png}
+  \caption{Comparison of linear score $J(P)$ and exponential sampling overhead $\mathrm{OH}(P)$ on \texttt{grid\_4x4} and \texttt{random\_er} ($N=12$).}
+  \label{fig:overhead}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../../experiments/results/optimality_gap_runtime.png}
+  \caption{Optimality gap and runtime comparison of \texttt{exact}, \texttt{greedy}, and \texttt{local\_search} on \texttt{random\_er} ($N=8$).}
+  \label{fig:gap}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../../experiments/results/cut_scaling_by_family.png}
+  \caption{Cut-edge scaling with vertex count $N$ across the four graph families.}
+  \label{fig:scaling}
+\end{figure}
+
+\section{Limitations and Future Work}
+Version 0.1.0 has three main limits. First, on \texttt{random\_er}
+($N=16, B=4$), both \texttt{greedy} and \texttt{local\_search} stopped at
+11 cuts, so deterministic local search can get stuck in a local optimum on
+larger random graphs. Second, $\mathrm{OH}(P) = \gamma^{N_{\text{cuts}}(P)}$
+is a structural graph-level proxy; it does not yet run gate-level
+quasi-probability decomposition or allocate shots. Third, the
+\texttt{random\_er} tests used a single seed (\texttt{seed=42}), so a fuller
+evaluation should average across multiple seeds and report variance.
+
+Next steps include testing multi-start local search, simulated annealing, or
+ILP/SAT solvers, and expanding the benchmark suite to multiple random seeds.
+
+\section{Conclusion}
+I built QubitBudget v0.1.0 to partition graph-state quantum circuits under a
+hard per-block qubit budget and compare a linear score $J(P)$ against the
+exponential sampling overhead $\mathrm{OH}(P)$. In the benchmarks, two fewer
+cuts on \texttt{grid\_4x4} lowered $\mathrm{OH}(P)$ by $9\times$, and
+\texttt{local\_search} matched the exact optimum on \texttt{random\_er} ($N=8$)
+in $109.8\times$ less time. The source code, tests, and experiment scripts are
+available under the MIT License and archived on
+Zenodo~\cite{alturki2026qubitbudget}.
+
+\section*{Software Availability}
+The source code, tests, benchmark suite, and figures are available under the MIT License in QubitBudget v0.1.0~\cite{alturki2026qubitbudget}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
