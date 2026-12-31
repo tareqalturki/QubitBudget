@@ -1,0 +1,36 @@
+{
+  "strata": {
+    "6": {
+      "cases": 33,
+      "base_mean": 0.01832637201874646,
+      "new_mean": 0.013309737085904369,
+      "difference": 0.005016634932842091,
+      "difference_sd": 0.012136381336541682
+    },
+    "8": {
+      "cases": 33,
+      "base_mean": 0.0457461879126112,
+      "new_mean": 0.02188620259372689,
+      "difference": 0.023859985318884322,
+      "difference_sd": 0.025323876088011243
+    }
+  },
+  "base_mean": 0.03203627996567883,
+  "new_mean": 0.01759796983981563,
+  "difference": 0.014438310125863198,
+  "difference_ci95": [
+    0.009823429110351162,
+    0.01936980631620399
+  ],
+  "relative_improvement": 0.45068622640741296,
+  "relative_ci95": [
+    0.35523565298846504,
+    0.5267800333893571
+  ],
+  "statistical_criterion": true,
+  "practical_criterion": true,
+  "decision_passed": true,
+  "cases": 66,
+  "pilot_graphs_excluded": 26,
+  "mode": "noiseless simulation, not hardware"
+}

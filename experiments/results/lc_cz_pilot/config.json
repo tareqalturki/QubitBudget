@@ -1,0 +1,24 @@
+{
+  "status": "pilot only",
+  "base_commit": "df846d519f0352576005adecc134a8876dd3f97b",
+  "cap": 4,
+  "k_max": 3,
+  "p": 0.3,
+  "N_base": 100000,
+  "N_cal": 10000,
+  "R": 30,
+  "relative_effect": 0.2,
+  "delta": 0.008,
+  "seeds": {
+    "fixtures": 2026123100,
+    "paulis": 2026123101,
+    "calibration": 2026123102,
+    "pilot_graphs_6": 2026123103,
+    "pilot_graphs_8": 2026123104,
+    "confirmation": 2026123105,
+    "pilot_samples": 2026123106
+  },
+  "numpy": "2.5.4",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

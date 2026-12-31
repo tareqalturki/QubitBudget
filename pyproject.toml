@@ -38,8 +38,12 @@ dependencies = []
 plot = [
     "matplotlib>=3.7",
 ]
+research = [
+    "numpy>=1.24",
+]
 dev = [
     "pytest>=8.0",
+    "numpy>=1.24",
 ]
 
 [project.urls]
@@ -59,3 +63,4 @@ qubitbudget = ["py.typed"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+

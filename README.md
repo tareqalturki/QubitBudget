@@ -202,3 +202,9 @@ If you use QubitBudget in your work, cite the software or preprint below:
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+
+
+## Experimental LC-CZ research branch
+
+See [the pilot and independent main experiment](docs/lc_cz_research.md). This optional NumPy-based module is separate from the original dependency-free structural toolkit.

@@ -1,0 +1,22 @@
+{
+  "pilot_summary_sha256": "c5256105e2593ccf9d14bc0cdb9b4bd23c94cc2f374d09324670ae361e4271d0",
+  "cases_per_size": 33,
+  "cap": 4,
+  "p": 0.3,
+  "k_max": 3,
+  "N_base": 100000,
+  "R": 30,
+  "practical_relative_threshold": 0.2,
+  "power_delta": 0.008,
+  "seeds": {
+    "graphs_6": 2026123110,
+    "graphs_8": 2026123111,
+    "samples": 2026123112,
+    "bootstrap": 2026123113
+  },
+  "bootstrap_draws": 20000,
+  "bootstrap": "paired case resampling within size, percentile 95%, equal-size weighting",
+  "excluded_pilot_graphs": 26,
+  "sampling": "noiseless, independent CZ cuts, no pruning, aggregated complete QPD samples",
+  "note": "No main outcomes had been observed when this configuration was written."
+}

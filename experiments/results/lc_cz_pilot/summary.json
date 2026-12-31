@@ -1,0 +1,21 @@
+{
+  "phase0_passed": true,
+  "phase1_passed": true,
+  "phase2_cases": 20,
+  "strata": {
+    "6": {
+      "cases": 10,
+      "base_mean": 0.015793154700697375,
+      "new_mean": 0.014399513613138683,
+      "difference_sd": 0.00617381330610238
+    },
+    "8": {
+      "cases": 10,
+      "base_mean": 0.05812922312530823,
+      "new_mean": 0.03118868925653539,
+      "difference_sd": 0.027660086387297316
+    }
+  },
+  "suggested_main_cases_per_size": 33,
+  "main_experiment_run": false
+}
